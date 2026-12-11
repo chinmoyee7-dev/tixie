@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your ticket — Tixie</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ticket-pages.css">
+  <script type="module" src="./js/editor.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page ticket-page">
+    <header class="site-header" data-page-header></header>
+    <main class="editor page-main" id="main" tabindex="-1">
+      <header class="page-heading">
+        <h1>Create your tickets</h1>
+        <p>Fill in the details and watch your ticket build itself.</p>
+      </header>
+      <form id="editor" class="editor-form">
+        <div class="editor-ticket" data-theme="pink">
+          <div class="photo-panel">
+            <img id="photo-preview" alt="" hidden>
+            <span class="photo-caption">About this ticket</span>
+            <div class="photo-picker">
+              <label for="photo" id="photo-label">Choose or drag a photo</label>
+              <input id="photo" name="photo" type="file" accept="image/*" aria-labelledby="photo-label">
+            </div>
+            <div class="photo-details">
+              <label for="title">Title</label>
+              <input id="title" name="title" maxlength="52" placeholder="Mountain day" required>
+              <p id="photo-summary">Date · Location</p>
+            </div>
+          </div>
+          <div class="ticket-form-stub">
+            <div class="stub-heading">Memory ticket <small>Valid forever · No expiry</small></div>
+            <div class="stub-fields">
+              <label>Date <input name="date" type="date" required></label>
+              <label>Location <input name="location" maxlength="60" placeholder="Tumjang, Assam" required></label>
+              <label>Seat <input name="seat" maxlength="8" placeholder="01A" required></label>
+              <label>Ticket no. <input name="number" maxlength="20" pattern="[A-Za-z0-9\-]+" title="Use letters, numbers, and hyphens" placeholder="01-X34-56H" required></label>
+            </div>
+            <svg class="preview-barcode" aria-hidden="true" hidden></svg>
+          </div>
+        </div>
+        <fieldset class="mood-picker">
+          <legend>Add mood</legend>
+          <label><input type="radio" name="mood" value="Nostalgic" checked><span>Nostalgic</span></label>
+          <label><input type="radio" name="mood" value="Romantic"><span>Romantic</span></label>
+          <label><input type="radio" name="mood" value="Calm"><span>Calm</span></label>
+          <label><input type="radio" name="mood" value="Proud"><span>Proud</span></label>
+          <label><input type="radio" name="mood" value="Joyful"><span>Joyful</span></label>
+        </fieldset>
+        <label class="theme-picker">Theme
+          <select name="theme">
+            <option value="auto">Match my mood</option>
+            <option value="pink">Rose</option>
+            <option value="blue">Blue</option>
+            <option value="amber">Amber</option>
+            <option value="purple">Lavender</option>
+            <option value="green">Sage</option>
+          </select>
+        </label>
+        <p class="form-message" id="editor-message" role="status"></p>
+        <button class="button form-submit" type="submit">Generate now</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

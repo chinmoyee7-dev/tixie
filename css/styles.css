@@ -1,8 +1,23 @@
+@import "@fontsource-variable/space-grotesk";
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("../assets/fonts/ClashDisplay-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("../assets/fonts/SpaceMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #090909;
   --accent: #f88282;
-  --body-font: "Space Grotesk", "Segoe UI", sans-serif;
+  --body-font: "Space Grotesk Variable", "Segoe UI", sans-serif;
   --display-font: "Clash Display", "Aptos Display", "Segoe UI", sans-serif;
   --ticket-font: "Space Mono", "Cascadia Mono", Consolas, monospace;
 }
@@ -72,13 +87,14 @@ button { color: inherit; font: inherit; cursor: pointer; }
   font-weight: 600;
 }
 .button:hover { background: #fa9595; }
+a.button { display: inline-flex; align-items: center; justify-content: center; }
 
 .hero { padding: 8px 20px 0; text-align: center; }
 .hero h1 {
   max-width: 325px;
   margin-inline: auto;
   font: 600 24px / 1.25 var(--display-font);
-  letter-spacing: -0.025em;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 .hero p {
@@ -86,7 +102,8 @@ button { color: inherit; font: inherit; cursor: pointer; }
   margin: 6px auto 0;
   font-size: 12px;
   line-height: 20px;
-  font-weight: 350;
+  font-weight: 300;
+  letter-spacing: 0;
 }
 .create-ticket { width: min(245px, 100%); margin-top: 29px; }
 
@@ -142,8 +159,9 @@ button { color: inherit; font: inherit; cursor: pointer; }
   line-height: 1.15;
   text-transform: uppercase;
 }
-.ticket-details { margin-top: auto; font-size: 7px; line-height: 1.28; }
-.ticket-fields { display: flex; gap: 9px; }
+.ticket-details { margin-top: auto; font-size: 12px; line-height: 1.15; }
+.ticket-mood, .ticket h2, .ticket-details { letter-spacing: 0.01em; }
+.ticket-fields { display: flex; gap: 7px; }
 .ticket--calm .ticket-details { color: white; }
 .ticket-stub {
   position: relative;
@@ -332,8 +350,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
   }
   .ticket-mood { font-size: clamp(8px, 3.4cqi, 15px); }
   .ticket h2 { margin-top: 8cqi; font-size: clamp(15px, 8.4cqi, 36px); }
-  .ticket-details { font-size: clamp(7px, 2.55cqi, 11px); }
-  .ticket-fields { gap: 7cqi; }
+  .ticket-fields { gap: clamp(6px, 2cqi, 12px); }
   .ticket-stub { margin-top: 3cqi; padding-top: 2.5cqi; background-size: auto 1px; }
   .ticket-stub::before, .ticket-stub::after { width: 8.85cqi; height: 4.43cqi; }
   .ticket-stub::before { left: -6.8cqi; }

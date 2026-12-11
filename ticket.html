@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your ticket — Tixie</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ticket-pages.css">
+  <script type="module" src="./js/result.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page ticket-page">
+    <header class="site-header" data-page-header></header>
+    <main class="result page-main" id="main" tabindex="-1">
+      <p id="result-message" class="form-message" role="status">Loading your ticket…</p>
+      <div id="result-content" hidden>
+        <header class="page-heading result-heading">
+          <div class="heading-ornament" aria-hidden="true">
+            <span class="ornament-stars"><img src="assets/result-star.svg" alt=""><img src="assets/result-star-small.svg" alt=""></span>
+          </div>
+          <h1 id="result-title"></h1>
+          <time id="result-date"></time>
+        </header>
+        <canvas class="finished-ticket" id="finished-ticket" width="1200" height="550" role="img"></canvas>
+        <div class="result-actions" aria-label="Ticket actions">
+          <button type="button" id="share-toggle" aria-controls="share-panel" aria-expanded="false"><img class="action-icon" src="assets/share.svg" alt=""><strong>Share</strong><small>Share your ticket image</small></button>
+          <button type="button" id="download-ticket"><img class="action-icon" src="assets/download.svg" alt=""><strong>Download</strong><small>Save as a PNG image</small></button>
+          <a href="./gallery.html"><img class="action-icon" src="assets/history.svg" alt=""><strong>History</strong><small>View your created tickets</small></a>
+          <button type="button" id="favorite-ticket" aria-pressed="false"><img class="action-icon" src="assets/favorite.svg" alt=""><strong>Favorite</strong><small>Add to your favorites</small></button>
+          <a id="customize-ticket" href="./create.html"><img class="action-icon" src="assets/customize.svg" alt=""><strong>Customize</strong><small>Edit the photo and details</small></a>
+          <button type="button" id="more-toggle" aria-controls="more-panel" aria-expanded="false"><img class="action-icon" src="assets/more.svg" alt=""><strong>More</strong><small>More ways to save</small></button>
+        </div>
+        <div class="action-panel" id="share-panel" hidden>
+          <button class="button" type="button" id="share-image">Share image</button>
+          <button class="button" type="button" id="copy-image">Copy image</button>
+          <button class="button" type="button" id="share-download">Download to share</button>
+        </div>
+        <div class="action-panel" id="more-panel" hidden>
+          <button class="button" type="button" id="print-ticket">Print or save PDF</button>
+          <a class="button" href="./gallery.html?favorites=1">View favorites</a>
+        </div>
+        <p id="action-message" class="form-message" role="status"></p>
+      </div>
+      <a class="button result-create" href="./create.html">Create new ticket</a>
+    </main>
+  </div>
+</body>
+</html>

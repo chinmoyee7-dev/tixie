@@ -1,34 +1,6 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".site-nav");
-const desktopLayout = window.matchMedia("(min-width: 760px)");
-document.documentElement.classList.add("has-home-controls");
-menuButton.hidden = false;
+import { setupNavigation } from "./navigation.js";
 
-function setMenuOpen(isOpen) {
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  navigation.hidden = !desktopLayout.matches && !isOpen;
-}
-
-setMenuOpen(false);
-desktopLayout.addEventListener("change", () => setMenuOpen(false));
-
-menuButton.addEventListener("click", () => {
-  setMenuOpen(menuButton.getAttribute("aria-expanded") === "false");
-});
-
-navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a") && !desktopLayout.matches) {
-    setMenuOpen(false);
-  }
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-    setMenuOpen(false);
-    menuButton.focus();
-  }
-});
+setupNavigation();
 
 const ticketList = document.querySelector(".ticket-list");
 const nextTicket = document.querySelector(".next-ticket");
@@ -55,8 +27,6 @@ const dialogTitle = document.querySelector("#feature-title");
 const dialogDescription = document.querySelector("#feature-description");
 
 const upcomingFeatures = {
-  create: ["Create your ticket", "The ticket editor is coming next. Explore the sample tickets in the meantime."],
-  gallery: ["Gallery", "The gallery will show your saved tickets once the ticket editor is ready."],
   login: ["Login / Signup", "Accounts will be available when the backend is ready."],
 };
 

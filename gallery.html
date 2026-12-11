@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery — Tixie</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ticket-pages.css">
+  <script type="module" src="./js/gallery.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page ticket-page">
+    <header class="site-header" data-page-header></header>
+    <main class="gallery page-main" id="main" tabindex="-1">
+      <header class="gallery-heading">
+        <h1>Gallery</h1>
+        <nav aria-label="Filter tickets">
+          <a href="./gallery.html" data-filter="all">All tickets</a>
+          <a href="./gallery.html?favorites=1" data-filter="favorites">Favorites</a>
+        </nav>
+      </header>
+      <p id="gallery-message" class="form-message" role="status">Loading your tickets…</p>
+      <div id="gallery-tickets" class="gallery-tickets"></div>
+      <a class="button gallery-create" href="./create.html">Create new ticket</a>
+    </main>
+  </div>
+</body>
+</html>

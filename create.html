@@ -21,7 +21,10 @@
         <div class="editor-ticket" data-theme="pink">
           <div class="photo-panel">
             <img id="photo-preview" alt="" hidden>
-            <span class="photo-caption">About this ticket</span>
+            <div class="photo-caption">
+              <label for="note">About this ticket</label>
+              <input id="note" name="note" maxlength="90" placeholder="Write a short note (optional)">
+            </div>
             <div class="photo-picker">
               <label for="photo" id="photo-label">Choose or drag a photo</label>
               <input id="photo" name="photo" type="file" accept="image/*" aria-labelledby="photo-label">

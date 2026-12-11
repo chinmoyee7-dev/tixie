@@ -51,7 +51,7 @@
 .photo-panel[data-dragging] { outline: 3px solid var(--accent); }
 .photo-panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo-caption, .photo-picker, .photo-details { position: relative; z-index: 1; }
-.photo-caption { font-size: 12px; text-transform: uppercase; }
+.photo-caption { display: grid; gap: 4px; }
 .photo-picker { display: grid; flex: 1; place-items: center; }
 .photo-picker label { cursor: pointer; padding: 10px; text-align: center; }
 .photo-panel[data-filled] .photo-picker label {
@@ -71,8 +71,8 @@
   outline-offset: 3px;
 }
 .photo-details { display: grid; gap: 4px; }
-.photo-details label, .stub-fields label { font-size: 12px; font-weight: 600; text-transform: uppercase; }
-.photo-details input, .stub-fields input, .theme-picker select {
+.photo-caption label, .photo-details label, .stub-fields label { font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.photo-caption input, .photo-details input, .stub-fields input, .theme-picker select {
   min-width: 0;
   border: 1px solid rgb(80 35 40 / 22%);
   border-radius: 6px;
@@ -81,6 +81,7 @@
   color: #231113;
   font: inherit;
 }
+.photo-caption input { max-width: 330px; font-size: 13px; }
 .photo-details input { max-width: 330px; font-weight: 600; }
 .photo-details p { font-family: var(--ticket-font); font-size: 12px; letter-spacing: 0.01em; }
 .ticket-form-stub { border-radius: 16px; background: var(--stub); padding: 15px; color: #351719; }

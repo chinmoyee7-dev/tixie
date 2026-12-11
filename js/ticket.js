@@ -79,6 +79,7 @@ export async function drawTicket(canvas, ticket) {
   ctx.font = '19px "Space Mono", monospace';
   ctx.letterSpacing = "0.19px";
   ctx.fillText("ADMIT ONE MEMORY", 34, 48);
+  if (ticket.note) ctx.fillText(ticket.note, 34, 79, photoWidth - 68);
   ctx.fillText(`${formatTicketDate(ticket.date).toUpperCase()} · ${ticket.location.toUpperCase()}`, 34, 499, photoWidth - 68);
   ctx.font = '600 62px "Clash Display", sans-serif';
   ctx.letterSpacing = "0.62px";
@@ -123,7 +124,8 @@ export async function drawTicket(canvas, ticket) {
     ctx.fill();
   }
   ctx.restore();
-  canvas.setAttribute("aria-label", `${ticket.title}, ${ticket.location}, ${formatTicketDate(ticket.date)}, ${ticket.mood}, seat ${ticket.seat}, ticket ${ticket.number}`);
+  const summary = `${ticket.title}, ${ticket.location}, ${formatTicketDate(ticket.date)}, ${ticket.mood}, seat ${ticket.seat}, ticket ${ticket.number}`;
+  canvas.setAttribute("aria-label", ticket.note ? `${summary}. ${ticket.note}` : summary);
 }
 
 export function ticketImage(canvas, ticket) {

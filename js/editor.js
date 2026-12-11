@@ -68,7 +68,9 @@ photoInput.addEventListener("change", () => {
   photoInput.value = "";
   choosePhoto(file);
 });
-form.addEventListener("input", updatePreview);
+form.addEventListener("input", (event) => {
+  if (event.target.name !== "note") updatePreview();
+});
 for (const eventName of ["dragenter", "dragover"]) {
   photoPanel.addEventListener(eventName, (event) => {
     event.preventDefault();
@@ -88,7 +90,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(form);
   data.delete("photo");
-  const fields = Object.fromEntries(Array.from(data, ([key, value]) => [key, value.trim()]));
+  const { note, ...fields } = Object.fromEntries(Array.from(data, ([key, value]) => [key, value.trim()]));
   if (!photo) {
     message.textContent = "Choose a photo to generate your ticket.";
     photoInput.focus();
@@ -104,6 +106,7 @@ form.addEventListener("submit", async (event) => {
   const ticket = {
     ...existingTicket,
     ...fields,
+    note,
     id: existingTicket?.id ?? crypto.randomUUID(),
     photo,
     updatedAt: new Date().toISOString(),
@@ -131,6 +134,7 @@ async function loadExistingTicket() {
     for (const name of ["title", "location", "date", "mood", "seat", "number", "theme"]) {
       form.elements.namedItem(name).value = existingTicket[name];
     }
+    form.elements.namedItem("note").value = existingTicket.note ?? "";
     showPhoto(existingTicket.photo);
     updatePreview();
     document.querySelector(".page-heading h1").textContent = "Customize your ticket";

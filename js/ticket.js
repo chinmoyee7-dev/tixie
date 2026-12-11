@@ -24,7 +24,7 @@ export function renderBarcode(element, number, height) {
     format: "CODE128",
     displayValue: false,
     lineColor: "#231416",
-    background: "#fff",
+    background: "transparent",
     margin: 8,
     width: 2,
     height,

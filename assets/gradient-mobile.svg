@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1472.48" height="1184.37" viewBox="0 0 1472.48 1184.37" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="background gradient" opacity="0.6">
+<g id="Vector 1" filter="url(#filter0_f_0_37)">
+<path d="M757.825 399.393C605.237 152.914 705.322 536.268 569.375 441.845L300 696.535L1101.91 697.586V338.417C1105.58 334.9 1070.22 325.398 899.397 315.518C816.189 221.095 879.896 596.576 757.825 399.393Z" fill="#F88282" fill-opacity="0.6"/>
+</g>
+<g id="Vector 2" filter="url(#filter1_f_0_37)">
+<path d="M775.17 461.141C622.582 214.663 722.667 598.017 586.72 503.593L317.345 758.284L1119.26 759.334V400.165C1122.93 396.649 1087.57 387.146 916.742 377.267C833.534 282.843 897.241 658.324 775.17 461.141Z" fill="#F39A9A" fill-opacity="0.7"/>
+</g>
+<g id="Vector 3" filter="url(#filter2_f_0_37)">
+<path d="M828.142 586.182C675.554 339.703 775.639 723.057 639.693 628.634L370.317 883.324L1172.23 884.375V525.205C1175.9 521.689 1140.54 512.187 969.714 502.307C886.506 407.883 950.213 783.365 828.142 586.182Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_37" x="-7.51019e-06" y="8.48598e-07" width="1402.16" height="997.586" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_0_37"/>
+</filter>
+<filter id="filter1_f_0_37" x="17.345" y="61.7483" width="1402.16" height="997.586" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_0_37"/>
+</filter>
+<filter id="filter2_f_0_37" x="70.3171" y="186.789" width="1402.16" height="997.586" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_0_37"/>
+</filter>
+</defs>
+</svg>

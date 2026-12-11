@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a favorite photo into a shareable boarding-pass-style ticket with Tixie.">
+  <title>Tixie — Turn your memories into boarding pass tickets</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="Tixie home">tixie</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-current" href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <button class="text-button" type="button" data-future="gallery">Gallery</button>
+      </nav>
+      <button class="button login" type="button" data-future="login">Login/Signup</button>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Turn your memories into boarding pass tickets</h1>
+        <p>Pick a moment, choose a theme, and get a shareable ticket that looks like it flew you there.</p>
+        <button class="button create-ticket" type="button" data-future="create">Create your ticket</button>
+      </section>
+
+      <section class="showcase" id="features" aria-label="Sample tickets">
+        <div class="ticket-list">
+          <article class="ticket ticket--nostalgia">
+            <p class="ticket-mood">Mood: Nostalgia</p>
+            <h2>Goa.2019</h2>
+            <div class="ticket-details">
+              <dl class="ticket-fields">
+                <div><dt>Date</dt><dd><time datetime="2019-03-01">01 Mar 2019</time></dd></div>
+                <div><dt>Mood</dt><dd>Nostalgia</dd></div>
+                <div><dt>Seat</dt><dd>01A</dd></div>
+              </dl>
+              <footer class="ticket-stub">
+                <dl><dt>Ticket no.</dt><dd>01-X34-56H</dd></dl>
+                <picture>
+                  <source media="(max-width: 759px)" srcset="assets/barcode-mobile.svg">
+                  <img class="barcode" src="assets/barcode-desktop.svg" alt="">
+                </picture>
+              </footer>
+            </div>
+          </article>
+
+          <article class="ticket ticket--calm">
+            <p class="ticket-mood">Mood: Calm</p>
+            <h2>Manali.2026</h2>
+            <div class="ticket-details">
+              <dl class="ticket-fields">
+                <div><dt>Date</dt><dd><time datetime="2026-04-22">22 Apr 2026</time></dd></div>
+                <div><dt>Mood</dt><dd>Calm</dd></div>
+                <div><dt>Seat</dt><dd>01A</dd></div>
+              </dl>
+              <footer class="ticket-stub">
+                <dl><dt>Ticket no.</dt><dd>01-X34-56H</dd></dl>
+                <img class="barcode" src="assets/barcode-desktop.svg" alt="">
+              </footer>
+            </div>
+          </article>
+
+          <article class="ticket ticket--proud">
+            <p class="ticket-mood">Mood: Proud</p>
+            <h2>Graduation.2025</h2>
+            <div class="ticket-details">
+              <dl class="ticket-fields">
+                <div><dt>Date</dt><dd><time datetime="2025-08-30">30 Aug 2025</time></dd></div>
+                <div><dt>Mood</dt><dd>Proud</dd></div>
+                <div><dt>Seat</dt><dd>01A</dd></div>
+              </dl>
+              <footer class="ticket-stub">
+                <dl><dt>Ticket no.</dt><dd>01-X34-56H</dd></dl>
+                <img class="barcode" src="assets/barcode-graduation.svg" alt="">
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="instructions" id="how-it-works" aria-labelledby="steps-title">
+        <h2 id="steps-title">How it works</h2>
+        <ol>
+          <li>Pick your photo</li>
+          <li>Choose your theme</li>
+          <li>Add mood chip</li>
+          <li>Add information</li>
+          <li>Download or share</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

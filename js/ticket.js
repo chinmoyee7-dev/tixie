@@ -63,6 +63,11 @@ export async function drawTicket(canvas, ticket) {
   ctx.beginPath();
   ctx.roundRect(0, 0, width, height, 25);
   ctx.clip();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, photoWidth, height);
+  ctx.clip();
   ctx.drawImage(photo, (photoWidth - scaledWidth) / 2, (height - scaledHeight) / 2, scaledWidth, scaledHeight);
 
   const shade = ctx.createLinearGradient(0, 0, 0, height);
@@ -72,6 +77,7 @@ export async function drawTicket(canvas, ticket) {
   shade.addColorStop(1, "rgb(0 0 0 / 85%)");
   ctx.fillStyle = shade;
   ctx.fillRect(0, 0, photoWidth, height);
+  ctx.restore();
 
   ctx.fillStyle = color;
   ctx.fillRect(photoWidth, 0, width - photoWidth, height);

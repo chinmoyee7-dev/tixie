@@ -1,9 +1,12 @@
 import menuIcon from "../assets/menu.svg";
+import tixieLogo from "../assets/tixie-logo.png";
 
 export function mountPageHeader(activePage) {
   const header = document.querySelector("[data-page-header]");
   header.innerHTML = `
-    <a class="wordmark" href="./" aria-label="Tixie home">tixie</a>
+    <a class="wordmark" href="./" aria-label="Tixie home">
+      <img src="${tixieLogo}" width="384" height="271" alt="">
+    </a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" hidden>
       <img src="${menuIcon}" width="18" height="16" alt="">
     </button>

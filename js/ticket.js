@@ -43,7 +43,7 @@ export async function readPhoto(photo) {
   }
 }
 
-export async function drawTicket(canvas, ticket) {
+export async function drawTicket(canvas, ticket, { transparentBackground = false } = {}) {
   const [photo] = await Promise.all([
     readPhoto(ticket.photo),
     document.fonts.load('600 62px "Clash Display"'),
@@ -52,8 +52,6 @@ export async function drawTicket(canvas, ticket) {
   const ctx = canvas.getContext("2d");
   const { width, height } = canvas;
   const photoWidth = 866;
-  const theme = themeFor(ticket.mood, ticket.theme);
-  const color = getComputedStyle(document.documentElement).getPropertyValue(`--theme-${theme}`).trim();
   const scale = Math.max(photoWidth / photo.naturalWidth, height / photo.naturalHeight);
   const scaledWidth = photo.naturalWidth * scale;
   const scaledHeight = photo.naturalHeight * scale;
@@ -75,12 +73,16 @@ export async function drawTicket(canvas, ticket) {
   shade.addColorStop(0.35, "rgb(0 0 0 / 0%)");
   shade.addColorStop(0.58, "rgb(0 0 0 / 0%)");
   shade.addColorStop(1, "rgb(0 0 0 / 85%)");
+  if (transparentBackground) ctx.globalCompositeOperation = "source-atop";
   ctx.fillStyle = shade;
   ctx.fillRect(0, 0, photoWidth, height);
   ctx.restore();
 
-  ctx.fillStyle = color;
-  ctx.fillRect(photoWidth, 0, width - photoWidth, height);
+  if (!transparentBackground) {
+    const theme = themeFor(ticket.mood, ticket.theme);
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(`--theme-${theme}`).trim();
+    ctx.fillRect(photoWidth, 0, width - photoWidth, height);
+  }
   ctx.fillStyle = "#fff";
   ctx.font = '19px "Space Mono", monospace';
   ctx.letterSpacing = "0.19px";
@@ -134,7 +136,12 @@ export async function drawTicket(canvas, ticket) {
   canvas.setAttribute("aria-label", ticket.note ? `${summary}. ${ticket.note}` : summary);
 }
 
-export function ticketImage(canvas, ticket) {
+export async function ticketImage(preview, ticket) {
+  const canvas = document.createElement("canvas");
+  canvas.width = preview.width;
+  canvas.height = preview.height;
+  await drawTicket(canvas, ticket, { transparentBackground: true });
+
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
       if (!blob) {

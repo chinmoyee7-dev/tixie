@@ -6,29 +6,34 @@
   <meta name="description" content="Turn a favorite photo into a shareable boarding-pass-style ticket with Tixie.">
   <title>Tixie — Turn your memories into boarding pass tickets</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     <header class="site-header">
       <a class="wordmark" href="./" aria-label="Tixie home">tixie</a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" hidden>
+        <img src="assets/menu.svg" width="18" height="16" alt="">
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a class="nav-current" href="#how-it-works">How it works</a>
         <a href="#features">Features</a>
         <button class="text-button" type="button" data-future="gallery">Gallery</button>
+        <button class="text-button mobile-login" type="button" data-future="login">Login/Signup</button>
       </nav>
       <button class="button login" type="button" data-future="login">Login/Signup</button>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">Turn your memories into boarding pass tickets</h1>
-        <p>Pick a moment, choose a theme, and get a shareable ticket that looks like it flew you there.</p>
+        <p>Pick a moment, choose a theme, and get a shareable ticket that <span>looks like it flew you there.</span></p>
         <button class="button create-ticket" type="button" data-future="create">Create your ticket</button>
       </section>
 
       <section class="showcase" id="features" aria-label="Sample tickets">
-        <div class="ticket-list">
+        <div class="ticket-list" id="ticket-list">
           <article class="ticket ticket--nostalgia">
             <p class="ticket-mood">Mood: Nostalgia</p>
             <h2>Goa.2019</h2>
@@ -80,6 +85,9 @@
             </div>
           </article>
         </div>
+        <button class="next-ticket" type="button" aria-label="Next sample ticket" aria-controls="ticket-list" hidden>
+          <img src="assets/next-ticket.svg" width="32" height="32" alt="">
+        </button>
       </section>
 
       <section class="instructions" id="how-it-works" aria-labelledby="steps-title">
@@ -94,5 +102,12 @@
       </section>
     </main>
   </div>
+  <dialog class="feature-dialog" aria-labelledby="feature-title" aria-describedby="feature-description">
+    <h2 id="feature-title"></h2>
+    <p id="feature-description"></p>
+    <form method="dialog">
+      <button class="button" type="submit">Close</button>
+    </form>
+  </dialog>
 </body>
 </html>

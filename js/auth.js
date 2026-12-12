@@ -101,7 +101,9 @@ form.addEventListener("submit", async (event) => {
       location.assign(continueTo());
     }
   } catch (error) {
-    status.textContent = error.message || "The request could not be completed. Try again.";
+    status.textContent = error.code === "email_address_not_authorized"
+      ? "Account emails are currently limited to the Tixie project team."
+      : error.message || "The request could not be completed. Try again.";
   } finally {
     submit.disabled = false;
   }

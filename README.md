@@ -1,0 +1,19 @@
+# Tixie
+
+Tixie turns a photo into a boarding-pass-style memory ticket. Vite serves the HTML, CSS, and vanilla JavaScript. Supabase handles accounts, ticket metadata, and private photos.
+
+## Run locally
+
+1. Copy `.env.example` to `.env.local` and set the Supabase project URL and publishable key.
+2. Run `npm ci`, then `npm run dev`.
+3. Open `http://localhost:5173`. Use `npm run build` to prepare the static site for deployment.
+
+Guests save tickets in the current browser. Signing in opens the account gallery. Use **Import tickets from this browser** to copy local tickets to your account. Ticket previews and PNG downloads are rendered in the browser.
+
+## Supabase setup
+
+Apply the versioned SQL in [supabase/migrations](./supabase/migrations) when setting up a new Supabase project. The migration creates the owner-scoped `tickets` table and private `tixie-photos` bucket. Browser configuration uses the publishable key.
+
+In Supabase Auth, set the Site URL to your app's origin and allow redirects to its `auth.html` route, including callback query parameters. Local development uses `http://localhost:5173/auth.html**` and `http://127.0.0.1:5173/auth.html**`. Set the production Site URL and allow the corresponding HTTPS callback when deploying.
+
+Configure custom SMTP in Supabase Auth before offering public email signup or password recovery. Supabase's built-in sender is limited to team addresses.

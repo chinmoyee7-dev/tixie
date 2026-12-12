@@ -1,5 +1,6 @@
 import menuIcon from "../assets/menu.svg";
 import tixieLogo from "../assets/tixie-logo.png";
+import { supabase } from "./supabase.js";
 
 export function mountPageHeader(activePage) {
   const header = document.querySelector("[data-page-header]");
@@ -14,6 +15,7 @@ export function mountPageHeader(activePage) {
       <a href="./#how-it-works">How it works</a>
       <a href="./create.html">Create</a>
       <a href="./gallery.html">Gallery</a>
+      <a href="./auth.html" data-account-link>Log in / Sign up</a>
     </nav>
     <a class="button back-home" href="./">Back home</a>`;
   const activeLink = header.querySelector(`a[href="./${activePage}.html"]`);
@@ -28,6 +30,13 @@ export function setupNavigation() {
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".site-nav");
   const desktopLayout = window.matchMedia("(min-width: 760px)");
+  if (supabase) {
+    supabase.auth.onAuthStateChange((_event, session) => {
+      for (const link of document.querySelectorAll("[data-account-link]")) {
+        link.textContent = session ? "Account" : "Log in / Sign up";
+      }
+    });
+  }
 
   function setMenuOpen(isOpen) {
     menuButton.setAttribute("aria-expanded", String(isOpen));

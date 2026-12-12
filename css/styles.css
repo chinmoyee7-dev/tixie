@@ -73,9 +73,8 @@ button { color: inherit; font: inherit; cursor: pointer; }
   height: 38px;
 }
 .site-nav { display: flex; gap: 12px; font-size: 14px; }
-.site-nav a, .text-button { padding: 8px 0; }
-.site-nav a:not(.nav-current), .text-button { color: #656565; }
-.text-button { border: 0; background: transparent; }
+.site-nav a { padding: 8px 0; }
+.site-nav a:not(.nav-current) { color: #656565; }
 .mobile-login { display: none; }
 .button {
   min-height: 42px;
@@ -233,17 +232,6 @@ a.button { display: inline-flex; align-items: center; justify-content: center; }
   background: url("../assets/steps-circle.svg") center / contain no-repeat;
 }
 
-.feature-dialog {
-  width: min(380px, calc(100% - 32px));
-  padding: 24px;
-  border: 1px solid #f7b3b3;
-  border-radius: 20px;
-  color: var(--ink);
-}
-.feature-dialog::backdrop { background: rgb(35 10 15 / 45%); }
-.feature-dialog p { margin: 12px 0 20px; line-height: 1.5; }
-.feature-dialog .button { min-height: 42px; font-size: 14px; }
-
 .menu-toggle, .next-ticket {
   display: none;
   align-items: center;
@@ -272,7 +260,6 @@ a.button { display: inline-flex; align-items: center; justify-content: center; }
     border-radius: 12px;
     background: white;
   }
-  .site-nav .text-button { text-align: left; }
   .has-home-controls .login { display: none; }
   .has-home-controls .mobile-login { display: block; }
   .has-home-controls .showcase { padding-right: 42px; }

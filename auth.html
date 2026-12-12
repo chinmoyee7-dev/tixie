@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account — Tixie</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ticket-pages.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script type="module" src="./js/auth.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page ticket-page">
+    <header class="site-header" data-page-header></header>
+    <main class="page-main account-page" id="main" tabindex="-1">
+      <section class="account-card" aria-labelledby="account-title">
+        <h1 id="account-title">Your Tixie account</h1>
+        <p id="account-description">Keep your tickets in a private gallery across devices.</p>
+        <nav id="auth-modes" aria-label="Account options" hidden>
+          <a data-mode="login" href="./auth.html">Log in</a>
+          <a data-mode="signup" href="./auth.html?mode=signup">Sign up</a>
+        </nav>
+        <form id="auth-form" hidden>
+          <label id="email-field">Email
+            <input id="account-email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label id="password-field">Password
+            <input id="account-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button" type="submit">Log in</button>
+        </form>
+        <a id="password-reset" href="./auth.html?mode=reset" hidden>Forgot password?</a>
+        <div id="account-actions" hidden>
+          <a class="button" id="continue-link" href="./gallery.html">Open gallery</a>
+          <button class="button account-secondary" type="button" id="sign-out">Log out</button>
+        </div>
+        <p class="form-message" id="auth-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

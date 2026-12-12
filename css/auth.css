@@ -1,0 +1,33 @@
+.account-page { padding-top: clamp(28px, 6vw, 92px); }
+.account-card {
+  width: min(100%, 460px);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 38px);
+  border: 1px solid white;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 8px 30px rgb(201 95 100 / 14%);
+}
+.account-card h1 {
+  font: 600 clamp(24px, 4vw, 36px) / 1.15 var(--display-font);
+  letter-spacing: 0.01em;
+}
+#account-description { margin: 8px 0 16px; overflow-wrap: anywhere; }
+#auth-modes { display: flex; gap: 18px; margin-bottom: 20px; }
+#auth-modes [aria-current], #password-reset { text-decoration: underline; text-underline-offset: 4px; }
+#auth-form { display: grid; gap: 14px; }
+#auth-form label { display: grid; gap: 5px; font-weight: 600; }
+#auth-form input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #ba8f90;
+  border-radius: 8px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+.account-card .button { min-height: 42px; font-size: 14px; }
+#password-reset { display: inline-block; margin-top: 14px; }
+#account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.account-secondary { background: #f9d7d7; }
+#auth-status { margin: 12px 0 0; text-align: left; }

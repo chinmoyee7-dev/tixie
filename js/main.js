@@ -21,18 +21,3 @@ nextTicket.addEventListener("click", () => {
     behavior: reducedMotion.matches ? "instant" : "smooth",
   });
 });
-
-const featureDialog = document.querySelector(".feature-dialog");
-const dialogTitle = document.querySelector("#feature-title");
-const dialogDescription = document.querySelector("#feature-description");
-
-const upcomingFeatures = {
-  login: ["Login / Signup", "Accounts will be available when the backend is ready."],
-};
-
-for (const button of document.querySelectorAll("[data-future]")) {
-  button.addEventListener("click", () => {
-    [dialogTitle.textContent, dialogDescription.textContent] = upcomingFeatures[button.dataset.future];
-    featureDialog.showModal();
-  });
-}

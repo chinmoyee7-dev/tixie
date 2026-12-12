@@ -21,6 +21,13 @@ npx wrangler pages deploy dist --project-name tixie --branch main
 
 For a workstation without a Wrangler session, run `npx wrangler login --scopes account:read user:read pages:write` first. Supabase Auth already allows the production callback and the local development callbacks.
 
+The [Cloudflare Pages workflow](./.github/workflows/cloudflare-pages.yml) can also deploy the existing project on pushes to `main`. Configure these under the GitHub repository's **Settings → Secrets and variables → Actions**:
+
+- Variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `CLOUDFLARE_ACCOUNT_ID`.
+- Secret `CLOUDFLARE_API_TOKEN`, with **Cloudflare Pages Edit** access scoped to the Cloudflare account that owns this project.
+
+The workflow builds from the GitHub variables. Keep the deploy token in GitHub Actions secrets.
+
 ## Supabase setup
 
 Apply the versioned SQL in [supabase/migrations](./supabase/migrations) when setting up a new Supabase project. The migration creates the owner-scoped `tickets` table and private `tixie-photos` bucket. Browser configuration uses the publishable key.

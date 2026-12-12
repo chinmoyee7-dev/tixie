@@ -16,4 +16,4 @@ Apply the versioned SQL in [supabase/migrations](./supabase/migrations) when set
 
 In Supabase Auth, set the Site URL to your app's origin and allow redirects to its `auth.html` route, including callback query parameters. Local development uses `http://localhost:5173/auth.html**` and `http://127.0.0.1:5173/auth.html**`. Set the production Site URL and allow the corresponding HTTPS callback when deploying.
 
-Configure custom SMTP in Supabase Auth before offering public email signup or password recovery. Supabase's built-in sender is limited to team addresses.
+Tixie's hosted project allows email-and-password signup with **Confirm email** turned off. Signup can start a session immediately, and the email address is unverified. Configure custom SMTP in Supabase Auth for public password recovery or if you turn email confirmation back on. Supabase's built-in sender is limited to team addresses.

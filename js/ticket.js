@@ -83,8 +83,7 @@ export async function drawTicket(canvas, ticket) {
   ctx.fillStyle = "#fff";
   ctx.font = '19px "Space Mono", monospace';
   ctx.letterSpacing = "0.19px";
-  ctx.fillText("ADMIT ONE MEMORY", 34, 48);
-  if (ticket.note) ctx.fillText(ticket.note, 34, 79, photoWidth - 68);
+  if (ticket.note) ctx.fillText(ticket.note, 34, 48, photoWidth - 68);
   ctx.fillText(`${formatTicketDate(ticket.date).toUpperCase()} · ${ticket.location.toUpperCase()}`, 34, 499, photoWidth - 68);
   ctx.font = '600 62px "Clash Display", sans-serif';
   ctx.letterSpacing = "0.62px";

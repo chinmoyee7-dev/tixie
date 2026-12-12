@@ -183,6 +183,9 @@
 .gallery-heading { margin: 18px 0 24px; }
 .gallery-heading nav { display: flex; justify-content: center; gap: 18px; margin-top: 12px; }
 .gallery-heading [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.gallery-account:has(:is(a, button):not([hidden])), #import-message:not(:empty) { margin-bottom: 16px; }
+.gallery-account .button { font-size: 14px; min-height: 42px; }
+.gallery-account .form-message:not(:empty) { margin-top: 10px; }
 .gallery-tickets { display: grid; gap: 22px; }
 .gallery-item { min-width: 0; text-align: left; }
 .gallery-item canvas { width: 100%; height: auto; display: block; }

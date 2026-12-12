@@ -1,3 +1,6 @@
+import { cloudTicketStore } from "./cloud-tickets.js";
+import { currentUser } from "./supabase.js";
+
 const databaseName = "tixie";
 const ticketStore = "tickets";
 
@@ -27,14 +30,39 @@ async function useTickets(mode, operation) {
   }
 }
 
-export function readTicket(id) {
+function readLocalTicket(id) {
   return useTickets("readonly", (store) => store.get(id));
 }
 
-export function listTickets() {
-  return useTickets("readonly", (store) => store.getAll());
+export async function listLocalTickets({ favoritesOnly = false } = {}) {
+  const tickets = await useTickets("readonly", (store) => store.getAll());
+  return favoritesOnly ? tickets.filter((ticket) => ticket.favorite) : tickets;
 }
 
-export function saveTicket(ticket) {
+function saveLocalTicket(ticket) {
   return useTickets("readwrite", (store) => store.put(ticket));
+}
+
+async function setLocalFavorite(id, favorite) {
+  const ticket = await useTickets("readwrite", (store) => {
+    const request = store.get(id);
+    request.addEventListener("success", () => {
+      if (request.result) store.put({ ...request.result, favorite });
+    });
+    return request;
+  });
+  if (!ticket) throw new Error("The local ticket could not be found.");
+}
+
+export async function openTicketStore() {
+  const user = await currentUser();
+  if (user) return cloudTicketStore(user.id);
+  return {
+    isCloud: false,
+    readTicket: readLocalTicket,
+    listTickets: listLocalTickets,
+    saveTicket: saveLocalTicket,
+    setFavorite: setLocalFavorite,
+    loadPhoto: (ticket) => ticket,
+  };
 }

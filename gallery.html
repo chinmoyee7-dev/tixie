@@ -20,6 +20,11 @@
           <a href="./gallery.html?favorites=1" data-filter="favorites">Favorites</a>
         </nav>
       </header>
+      <div class="gallery-account">
+        <a class="button" id="gallery-login" href="./auth.html?next=gallery.html" hidden>Log in to sync tickets</a>
+        <button class="button" id="gallery-import" type="button" hidden>Import tickets from this browser</button>
+        <p id="import-message" class="form-message" role="status"></p>
+      </div>
       <p id="gallery-message" class="form-message" role="status">Loading your tickets…</p>
       <div id="gallery-tickets" class="gallery-tickets"></div>
       <a class="button gallery-create" href="./create.html">Create new ticket</a>

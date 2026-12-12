@@ -1,5 +1,5 @@
 import { mountPageHeader } from "./navigation.js";
-import { readTicket, saveTicket } from "./storage.js";
+import { openTicketStore } from "./storage.js";
 import { drawTicket, formatTicketDate, ticketImage } from "./ticket.js";
 
 mountPageHeader("ticket");
@@ -10,6 +10,7 @@ const resultMessage = document.querySelector("#result-message");
 const actionMessage = document.querySelector("#action-message");
 const canvas = document.querySelector("#finished-ticket");
 const favorite = document.querySelector("#favorite-ticket");
+const ticketStore = openTicketStore();
 let ticket;
 let imageFile;
 
@@ -74,7 +75,8 @@ favorite.addEventListener("click", async () => {
   const updated = { ...ticket, favorite: !ticket.favorite };
   favorite.disabled = true;
   try {
-    await saveTicket(updated);
+    const store = await ticketStore;
+    await store.setFavorite(ticket.id, updated.favorite);
     ticket = updated;
     syncFavorite();
     actionMessage.textContent = ticket.favorite ? "Added to favorites." : "Removed from favorites.";
@@ -87,9 +89,10 @@ favorite.addEventListener("click", async () => {
 
 async function loadResult() {
   try {
-    ticket = id ? await readTicket(id) : undefined;
+    const store = await ticketStore;
+    ticket = id ? await store.readTicket(id) : undefined;
     if (!ticket) {
-      resultMessage.textContent = "This ticket isn't saved in this browser.";
+      resultMessage.textContent = store.isCloud ? "This ticket isn't in your account." : "This ticket isn't saved in this browser.";
       return;
     }
     await drawTicket(canvas, ticket);

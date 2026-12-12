@@ -1,5 +1,5 @@
 import { mountPageHeader } from "./navigation.js";
-import { readTicket, saveTicket } from "./storage.js";
+import { openTicketStore } from "./storage.js";
 import { formatTicketDate, readPhoto, renderBarcode, themeFor } from "./ticket.js";
 
 mountPageHeader("create");
@@ -14,6 +14,8 @@ const ticketLayout = document.querySelector(".editor-ticket");
 const barcode = document.querySelector(".preview-barcode");
 const submit = form.querySelector('[type="submit"]');
 const photoInput = form.elements.namedItem("photo");
+const ticketStore = openTicketStore();
+const draftId = crypto.randomUUID();
 
 let photo;
 let previewUrl;
@@ -107,28 +109,32 @@ form.addEventListener("submit", async (event) => {
     ...existingTicket,
     ...fields,
     note,
-    id: existingTicket?.id ?? crypto.randomUUID(),
+    id: existingTicket?.id ?? draftId,
     photo,
     updatedAt: new Date().toISOString(),
   };
   try {
-    await saveTicket(ticket);
+    const store = await ticketStore;
+    await store.saveTicket(ticket, { photoChanged: Boolean(existingTicket && photo !== existingTicket.photo) });
     window.location.assign(`./ticket.html?id=${encodeURIComponent(ticket.id)}`);
   } catch {
-    message.textContent = "The browser couldn't save this ticket. Try a smaller photo or free up browser storage.";
+    message.textContent = "The ticket couldn't be saved. Check your connection or available storage, then try again.";
     submit.disabled = false;
   }
 });
 
 async function loadExistingTicket() {
   const id = new URLSearchParams(location.search).get("id");
-  if (!id) return;
-  form.inert = true;
-  message.textContent = "Loading your ticket…";
+  if (id) {
+    form.inert = true;
+    message.textContent = "Loading your ticket…";
+  }
   try {
-    existingTicket = await readTicket(id);
+    const store = await ticketStore;
+    if (!id) return;
+    existingTicket = await store.readTicket(id);
     if (!existingTicket) {
-      message.textContent = "That ticket isn't saved in this browser. You can create a new one here.";
+      message.textContent = "That ticket isn't available in this gallery. You can create a new one here.";
       return;
     }
     for (const name of ["title", "location", "date", "mood", "seat", "number", "theme"]) {
@@ -141,7 +147,7 @@ async function loadExistingTicket() {
     submit.textContent = "Save ticket";
     message.textContent = "";
   } catch {
-    message.textContent = "The browser couldn't open that ticket. You can create a new one here.";
+    message.textContent = "The ticket editor couldn't connect to storage. Reload and try again.";
   } finally {
     form.inert = false;
   }

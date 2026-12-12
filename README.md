@@ -10,6 +10,17 @@ Tixie turns a photo into a boarding-pass-style memory ticket. Vite serves the HT
 
 Guests save tickets in the current browser. Signing in opens the account gallery. Use **Import tickets from this browser** to copy local tickets to your account. Ticket previews and PNG downloads are rendered in the browser.
 
+## Deploy to Cloudflare Pages
+
+The production site is [tixie.pages.dev](https://tixie.pages.dev/). To update the existing Pages project, build locally with the hosted Supabase settings in `.env.local`, then upload the build using Wrangler.
+
+```sh
+npm run build
+npx wrangler pages deploy dist --project-name tixie --branch main
+```
+
+For a workstation without a Wrangler session, run `npx wrangler login --scopes account:read user:read pages:write` first. Supabase Auth already allows the production callback and the local development callbacks.
+
 ## Supabase setup
 
 Apply the versioned SQL in [supabase/migrations](./supabase/migrations) when setting up a new Supabase project. The migration creates the owner-scoped `tickets` table and private `tixie-photos` bucket. Browser configuration uses the publishable key.
